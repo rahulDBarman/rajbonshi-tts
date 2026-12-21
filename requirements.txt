@@ -1,0 +1,7 @@
+torch
+transformers
+scipy
+numpy
+# Optional (only needed for downloading Hugging Face gated datasets like Vaani):
+# datasets
+# soundfile

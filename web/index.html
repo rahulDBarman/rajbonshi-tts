@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rajbonshi TTS — Local Studio</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #171e26;
+      --panel-2: #1f2933;
+      --border: #2a3644;
+      --text: #e9eef4;
+      --muted: #93a1b3;
+      --accent: #22b8cf;
+      --accent-hover: #3bc9db;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(245, 158, 11, 0.45);
+      --warn-text: #fcd34d;
+      --err-bg: rgba(239, 68, 68, 0.14);
+      --err-border: rgba(239, 68, 68, 0.45);
+      --err-text: #fca5a5;
+      --radius: 14px;
+      --font: "Nirmala UI", "Noto Sans Bengali", "Segoe UI", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      background: radial-gradient(circle at top right, #162433 0%, var(--bg) 52%);
+      color: var(--text);
+      padding: 28px 18px 48px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    label.field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 128px;
+      resize: vertical;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 1.15rem;
+      line-height: 1.6;
+      padding: 13px 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .samples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.85rem;
+      font-family: var(--font);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      background: #243140;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: var(--font);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .seed-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 0 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .icon-btn:hover { border-color: var(--accent); }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #061318;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 22px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      font-family: var(--font);
+      cursor: pointer;
+      transition: background 0.15s, transform 0.08s;
+    }
+
+    button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+    button.primary:active:not(:disabled) { transform: scale(0.98); }
+    button.primary:disabled { opacity: 0.6; cursor: wait; }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .alert {
+      margin-top: 14px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .alert.warn {
+      display: block;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .alert.err {
+      display: block;
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
+    }
+
+    .player-card { display: none; }
+    .player-card.visible { display: block; }
+
+    .player-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stats {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    a.download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    a.download-btn:hover { border-color: var(--accent); }
+
+    .history-title {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .history-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .history-text {
+      font-size: 0.95rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .history-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Rajbonshi TTS Studio</h1>
+        <p>Local Bengali-script text-to-speech running offline on your PC</p>
+      </div>
+      <div class="badge" id="statusBadge">
+        <span class="dot"></span>
+        <span id="statusText">Ready</span>
+      </div>
+    </header>
+
+    <main class="card">
+      <label class="field-label" for="textInput">
+        <span>Enter Rajbonshi / Rangpuri text (Bengali script)</span>
+        <span id="charCount">0 / 2000</span>
+      </label>
+      <textarea
+        id="textInput"
+        maxlength="2000"
+        placeholder="এটে আপনার রাজবংশী বাক্য লিখুন..."
+      >হামার নাম রাজবংশী। তুমি কেমন আছেন?</textarea>
+
+      <div class="samples">
+        <button class="chip" type="button" data-sample="হামার নাম রাজবংশী। তুমি কেমন আছেন?">Greeting</button>
+        <button class="chip" type="button" data-sample="আইজকে আবহাওয়া খুব ভালো আছে। চলো মাঠে ঘুরতে যাই।">Weather &amp; walk</button>
+        <button class="chip" type="button" data-sample="হামরা সবাই একসাথে কাজ করি। ভালো থাকবেন।">Short paragraph</button>
+      </div>
+
+      <div class="controls">
+        <div class="ctrl">
+          <label for="modelSelect"><span>Voice model</span></label>
+          <select id="modelSelect">
+            <option value="facebook/mms-tts-rkt">Rajbonshi / Rangpuri (mms-tts-rkt)</option>
+            <option value="facebook/mms-tts-ben">Standard Bengali (mms-tts-ben)</option>
+          </select>
+        </div>
+
+        <div class="ctrl">
+          <label for="speedRange"><span>Speed</span><span id="speedVal">1.00×</span></label>
+          <input id="speedRange" type="range" min="0.6" max="1.4" step="0.05" value="1.0" />
+        </div>
+
+        <div class="ctrl">
+          <label for="pauseRange"><span>Sentence pause</span><span id="pauseVal">0.28s</span></label>
+          <input id="pauseRange" type="range" min="0.0" max="1.0" step="0.04" value="0.28" />
+        </div>
+
+        <div class="ctrl">
+          <label for="seedInput"><span>Seed (intonation)</span></label>
+          <div class="seed-row">
+            <input id="seedInput" type="number" value="42" />
+            <button class="icon-btn" id="randSeedBtn" type="button" title="Random seed">🎲</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="speakBtn" type="button">Generate Speech</button>
+        <span class="hint">Tip: press <strong>Ctrl + Enter</strong> • Write numbers as words (দশ, not ১০)</span>
+      </div>
+
+      <div class="alert" id="alertBox"></div>
+    </main>
+
+    <section class="card player-card" id="playerCard">
+      <div class="player-header">
+        <div class="stats" id="statsText"></div>
+        <a class="download-btn" id="downloadLink" download="rajbonshi_tts.wav" href="#">⬇ Download WAV</a>
+      </div>
+      <audio id="audioPlayer" controls></audio>
+    </section>
+
+    <section class="card" id="historyCard" style="display: none;">
+      <h2 class="history-title">Recent generations (this session)</h2>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </div>
+
+  <script>
+    const textInput = document.getElementById("textInput");
+    const charCount = document.getElementById("charCount");
+    const modelSelect = document.getElementById("modelSelect");
+    const speedRange = document.getElementById("speedRange");
+    const speedVal = document.getElementById("speedVal");
+    const pauseRange = document.getElementById("pauseRange");
+    const pauseVal = document.getElementById("pauseVal");
+    const seedInput = document.getElementById("seedInput");
+    const randSeedBtn = document.getElementById("randSeedBtn");
+    const speakBtn = document.getElementById("speakBtn");
+    const alertBox = document.getElementById("alertBox");
+    const playerCard = document.getElementById("playerCard");
+    const audioPlayer = document.getElementById("audioPlayer");
+    const statsText = document.getElementById("statsText");
+    const downloadLink = document.getElementById("downloadLink");
+    const historyCard = document.getElementById("historyCard");
+    const historyList = document.getElementById("historyList");
+    const statusText = document.getElementById("statusText");
+
+    let currentUrl = null;
+    const history = [];
+
+    function updateCount() {
+      charCount.textContent = `${textInput.value.length} / 2000`;
+    }
+
+    function showAlert(msg, type) {
+      if (!msg) {
+        alertBox.className = "alert";
+        alertBox.textContent = "";
+        return;
+      }
+      alertBox.className = `alert ${type}`;
+      alertBox.textContent = msg;
+    }
+
+    textInput.addEventListener("input", updateCount);
+    speedRange.addEventListener("input", () => {
+      speedVal.textContent = `${Number(speedRange.value).toFixed(2)}×`;
+    });
+    pauseRange.addEventListener("input", () => {
+      pauseVal.textContent = `${Number(pauseRange.value).toFixed(2)}s`;
+    });
+    randSeedBtn.addEventListener("click", () => {
+      seedInput.value = Math.floor(Math.random() * 10000);
+    });
+
+    document.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        textInput.value = btn.dataset.sample;
+        updateCount();
+        textInput.focus();
+      });
+    });
+
+    textInput.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        generateSpeech();
+      }
+    });
+
+    function renderHistory() {
+      if (!history.length) return;
+      historyCard.style.display = "block";
+      historyList.innerHTML = "";
+      for (const item of history.slice(0, 6)) {
+        const div = document.createElement("div");
+        div.className = "history-item";
+        div.innerHTML = `
+          <div class="history-item-top">
+            <span class="history-text"></span>
+            <span class="history-meta">${item.duration}s • ${item.modelShort}</span>
+          </div>
+          <audio controls src="${item.url}"></audio>
+        `;
+        div.querySelector(".history-text").textContent = item.text;
+        historyList.appendChild(div);
+      }
+    }
+
+    async function generateSpeech() {
+      const text = textInput.value.trim();
+      if (!text) {
+        showAlert("Please enter some Bengali-script text.", "err");
+        return;
+      }
+
+      speakBtn.disabled = true;
+      speakBtn.textContent = "Generating...";
+      statusText.textContent = "Synthesizing...";
+      showAlert("", "");
+
+      try {
+        const resp = await fetch("/api/synthesize", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text,
+            model: modelSelect.value,
+            speed: Number(speedRange.value),
+            pause: Number(pauseRange.value),
+            seed: Number(seedInput.value || 42),
+          }),
+        });
+
+        if (!resp.ok) {
+          const err = await resp.json().catch(() => ({ error: `HTTP ${resp.status}` }));
+          showAlert(err.error || "Synthesis failed.", "err");
+          statusText.textContent = "Ready";
+          return;
+        }
+
+        const duration = resp.headers.get("X-Audio-Duration") || "?";
+        const elapsed = resp.headers.get("X-Elapsed-Sec") || "?";
+        const sr = resp.headers.get("X-Sample-Rate") || "16000";
+        const skipped = decodeURIComponent(resp.headers.get("X-Skipped-Chars") || "");
+
+        const blob = await resp.blob();
+        const url = URL.createObjectURL(blob);
+        currentUrl = url;
+
+        audioPlayer.src = url;
+        downloadLink.href = url;
+        downloadLink.download = `rajbonshi_${Date.now()}.wav`;
+        statsText.textContent = `Duration: ${duration}s • Generated in ${elapsed}s • ${sr} Hz`;
+        playerCard.classList.add("visible");
+        audioPlayer.play().catch(() => {});
+
+        if (skipped) {
+          showAlert(
+            `Note: These unsupported characters were skipped: ${skipped} (write numbers as Bengali words).`,
+            "warn"
+          );
+        }
+
+        history.unshift({
+          text,
+          duration,
+          url,
+          modelShort: modelSelect.value.endsWith("rkt") ? "rkt" : "ben",
+        });
+        renderHistory();
+        statusText.textContent = "Ready";
+      } catch (e) {
+        showAlert(`Could not reach local server: ${e.message}`, "err");
+        statusText.textContent = "Offline";
+      } finally {
+        speakBtn.disabled = false;
+        speakBtn.textContent = "Generate Speech";
+      }
+    }
+
+    speakBtn.addEventListener("click", generateSpeech);
+
+    fetch("/api/health")
+      .then((r) => r.json())
+      .then((d) => {
+        statusText.textContent = d.loaded_models?.length
+          ? `Ready (${d.loaded_models[0].split("/").pop()})`
+          : "Ready";
+      })
+      .catch(() => {
+        statusText.textContent = "Offline";
+      });
+
+    updateCount();
+  </script>
+</body>
+</html>

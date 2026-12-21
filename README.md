@@ -1,0 +1,66 @@
+# Rajbonshi / Rangpuri TTS (Bengali Script)
+
+Local, offline **Text-to-Speech** studio for **Rajbonshi / Rangpuri** in **Bengali script**, powered by Meta's open-source [`facebook/mms-tts-rkt`](https://huggingface.co/facebook/mms-tts-rkt) (~139 MB) VITS model.
+
+- Runs **fast on CPU** (no GPU required for inference)
+- Includes a **zero-dependency local web UI** (uses Python's built-in `http.server`)
+- Keeps the model **preloaded in memory** for faster-than-real-time repeat synthesis
+- Automatically normalizes Bengali Unicode (`ড়`, `ঢ়`, `য়`, `ঊ` → `উ`, sentence pauses) to match `mms-tts-rkt`'s character vocabulary
+
+> **Why `mms-tts-rkt` instead of `mms-tts-rjs`?**  
+> On Hugging Face, `facebook/mms-tts-rkt` (Rangpuri) uses **Bengali script**, whereas `facebook/mms-tts-rjs` (Rajbanshi) uses **Devanagari script**.
+
+## Requirements
+
+- Python 3.10+
+- Packages in `requirements.txt` (`torch`, `transformers`, `scipy`, `numpy`)
+- Optional: `ffmpeg` (only needed for `prepare_dataset.py`)
+
+```bash
+pip install -r requirements.txt
+```
+
+## 1. Local Web UI
+
+```bash
+python app.py
+```
+
+Opens **`http://127.0.0.1:7860`** in your browser with:
+- Bengali-script input box, sample phrase chips, and `Ctrl + Enter` shortcut
+- Model selector (`facebook/mms-tts-rkt` or `facebook/mms-tts-ben` to compare)
+- Speed, sentence pause, and seed controls
+- Warnings when unsupported characters (such as digits) are skipped
+- Inline player, one-click `.wav` download, and session history
+
+Options: `--port 7860`, `--no-browser`, `--no-preload`.
+
+## 2. Command Line
+
+```bash
+python speak.py "হামার নাম রাজবংশী। তুমি কেমন আছেন?"
+python speak.py "আপনার বাক্য" --out hello.wav --speed 0.9
+python speak.py --file script.txt --out story.wav
+```
+
+> **Note:** `facebook/mms-tts-rkt` has no digits (`0-9` / `০-৯`) or `ঊ` in its vocabulary. Write numbers as Bengali words (e.g., `দশ` instead of `১০`).
+
+## 3. Preparing Public Datasets for Fine-Tuning
+
+If you want to fine-tune a custom voice on a GPU (e.g., Google Colab T4), you can prepare public datasets such as:
+- **Rangpuri 10 Hours TTS (Male Speaker)** on [Mozilla Data Collective](https://mozilladatacollective.com/) (free account + license acceptance required)
+- **`ARTPARK-IISc/Vaani`** on Hugging Face (free account + accepting dataset terms required)
+
+Convert a downloaded TSV + audio directory into LJSpeech format (`wavs/` + `metadata.csv`):
+
+```bash
+python prepare_dataset.py \
+  --input-tsv path/to/transcripts.tsv \
+  --audio-dir path/to/clips \
+  --file-col path \
+  --text-col sentence \
+  --sr 16000 \
+  --out-dir dataset_ljspeech
+```
+
+Use `--sr 16000` for fine-tuning `mms-tts-rkt`, or `--sr 22050` for **Piper TTS** (`.onnx` offline voice).

@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.wav
+dataset_ljspeech/
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
