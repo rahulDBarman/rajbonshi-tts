@@ -13,12 +13,52 @@ Local, offline **Text-to-Speech** studio for **Rajbonshi / Rangpuri** in **Benga
 ## Requirements
 
 - Python 3.10+
-- Packages in `requirements.txt` (`torch`, `transformers`, `scipy`, `numpy`)
+- Git (to clone the repository)
+- ~500 MB free disk space for dependencies + cached model (~139 MB)
 - Optional: `ffmpeg` (only needed for `prepare_dataset.py`)
 
+## How to Install
+
+### 1. Clone the repository
+
 ```bash
+git clone https://github.com/rahulDBarman/rajbonshi-tts.git
+cd rajbonshi-tts
+```
+
+### 2. Create a virtual environment (recommended)
+
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install Python dependencies
+
+```bash
+pip install --upgrade pip
 pip install -r requirements.txt
 ```
+
+### 4. First run (downloads model automatically)
+
+```bash
+python app.py
+```
+
+On the first run, `facebook/mms-tts-rkt` (~139 MB) is downloaded from Hugging Face and cached locally. After that, it works offline on CPU.
+
+> **Windows tips:**
+> - If you see a Hugging Face `symlinks` warning on Windows, it is harmless and safe to ignore.
+> - Optional FFmpeg install (only if using `prepare_dataset.py`): `winget install Gyan.FFmpeg`
+> - If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
 
 ## 1. Local Web UI
 
