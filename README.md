@@ -85,9 +85,17 @@ python speak.py --file script.txt --out story.wav
 
 > **Note:** `facebook/mms-tts-rkt` has no digits (`0-9` / `০-৯`) or `ঊ` in its vocabulary. Write numbers as Bengali words (e.g., `দশ` instead of `১০`).
 
-## 3. Preparing Public Datasets for Fine-Tuning
+## 3. Fine-Tune Multi-Voice Zero-Shot Cloning (Google Colab T4)
 
-If you want to fine-tune a custom voice on a GPU (e.g., Google Colab T4), you can prepare public datasets such as:
+Want multiple voice types (young woman, old man, narrator, etc.) from 5–15 second consenting reference clips? Open the ready-to-run **IndicF5** fine-tuning notebook directly in Google Colab:
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rahulDBarman/rajbonshi-tts/blob/main/colab/finetune_indicf5_rajbonshi.ipynb)
+
+Notebook file: [`colab/finetune_indicf5_rajbonshi.ipynb`](colab/finetune_indicf5_rajbonshi.ipynb) (runs on a free T4 GPU, saves checkpoints to Google Drive, and includes a zero-shot test cell before fine-tuning).
+
+## 4. Preparing Public Datasets Locally
+
+If you want to prepare public datasets locally before training:
 - **Rangpuri 10 Hours TTS (Male Speaker)** on [Mozilla Data Collective](https://mozilladatacollective.com/) (free account + license acceptance required)
 - **`ARTPARK-IISc/Vaani`** on Hugging Face (free account + accepting dataset terms required)
 
