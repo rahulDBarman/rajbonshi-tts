@@ -93,11 +93,14 @@ Want multiple voice types (young woman, old man, narrator, etc.) from 5–15 sec
 
 Notebook file: [`colab/finetune_indicf5_rajbonshi.ipynb`](colab/finetune_indicf5_rajbonshi.ipynb) (runs on a free T4 GPU, saves checkpoints to Google Drive, and includes a zero-shot test cell before fine-tuning).
 
-## 4. Preparing Public Datasets Locally
+## 4. Free Public Datasets
 
-If you want to prepare public datasets locally before training:
-- **Rangpuri 10 Hours TTS (Male Speaker)** on [Mozilla Data Collective](https://mozilladatacollective.com/) (free account + license acceptance required)
-- **`ARTPARK-IISc/Vaani`** on Hugging Face (free account + accepting dataset terms required)
+Free ($0) Hugging Face datasets with Rajbanshi speech (free account + accepting gated terms required):
+- **`ARTPARK-IISc/Vaani-transcription-part`** — verified Rajbanshi audio + transcripts (~14 min in baseline releases; adult male & female, ages 20–70)
+- **`shiprocket-ai/vaani-non-null`** — cleaned Vaani subset organized by language
+- **`kapturecx/bolAIndia`** — growing Indian speech corpus that includes Rajbanshi entries
+
+*(Commercial alternative: **Rangpuri 10 Hours TTS** on Mozilla Data Collective is not free / requires a paid license.)*
 
 Convert a downloaded TSV + audio directory into LJSpeech format (`wavs/` + `metadata.csv`):
 
