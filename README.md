@@ -85,33 +85,4 @@ python speak.py --file script.txt --out story.wav
 
 > **Note:** `facebook/mms-tts-rkt` has no digits (`0-9` / `০-৯`) or `ঊ` in its vocabulary. Write numbers as Bengali words (e.g., `দশ` instead of `১০`).
 
-## 3. Fine-Tune Multi-Voice Zero-Shot Cloning (Google Colab T4)
 
-Want multiple voice types (young woman, old man, narrator, etc.) from 5–15 second consenting reference clips? Open the ready-to-run **IndicF5** fine-tuning notebook directly in Google Colab:
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rahulDBarman/rajbonshi-tts/blob/main/colab/finetune_indicf5_rajbonshi.ipynb)
-
-Notebook file: [`colab/finetune_indicf5_rajbonshi.ipynb`](colab/finetune_indicf5_rajbonshi.ipynb) (runs on a free T4 GPU, saves checkpoints to Google Drive, and includes a zero-shot test cell before fine-tuning).
-
-## 4. Free Public Datasets
-
-Free ($0) Hugging Face datasets with Rajbanshi speech (free account + accepting gated terms required):
-- **`ARTPARK-IISc/Vaani-transcription-part`** — verified Rajbanshi audio + transcripts (~14 min in baseline releases; adult male & female, ages 20–70)
-- **`shiprocket-ai/vaani-non-null`** — cleaned Vaani subset organized by language
-- **`kapturecx/bolAIndia`** — growing Indian speech corpus that includes Rajbanshi entries
-
-*(Commercial alternative: **Rangpuri 10 Hours TTS** on Mozilla Data Collective is not free / requires a paid license.)*
-
-Convert a downloaded TSV + audio directory into LJSpeech format (`wavs/` + `metadata.csv`):
-
-```bash
-python prepare_dataset.py \
-  --input-tsv path/to/transcripts.tsv \
-  --audio-dir path/to/clips \
-  --file-col path \
-  --text-col sentence \
-  --sr 16000 \
-  --out-dir dataset_ljspeech
-```
-
-Use `--sr 16000` for fine-tuning `mms-tts-rkt`, or `--sr 22050` for **Piper TTS** (`.onnx` offline voice).
